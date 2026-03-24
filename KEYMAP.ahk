@@ -24,17 +24,17 @@ QuickOpen(title, address, revert := "no") {
 }
 
 ; open application conveniently
-$#1:: QuickOpen("ahk_exe Notion.exe", "C:\Users\zhanxin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Notion.lnk", "yes")
-$#2:: QuickOpen("ahk_exe chrome.exe", "C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Google Chrome.lnk")
-$#3:: QuickOpen("ahk_exe Code.exe", "C:\Users\zhanxin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Visual Studio Code\Visual Studio Code.lnk")
-$#4:: QuickOpen("ahk_exe WindowsTerminal.exe", "C:\Users\zhanxin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Terminal.lnk", "yes")
-$#5:: QuickOpen("ahk_exe QQMusic.exe", "C:\ProgramData\Microsoft\Windows\Start Menu\Programs\腾讯软件\QQ音乐\QQ音乐.lnk", "yes")
+$!1:: QuickOpen("ahk_exe Notion.exe", "C:\Users\zhanxin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Notion.lnk", "yes")
+$!2:: QuickOpen("ahk_exe chrome.exe", "C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Google Chrome.lnk")
+$!3:: QuickOpen("ahk_exe Code.exe", "C:\Users\zhanxin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Visual Studio Code\Visual Studio Code.lnk")
+$!4:: QuickOpen("ahk_exe WindowsTerminal.exe", "C:\Users\zhanxin\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Terminal.lnk", "yes")
+$!5:: QuickOpen("ahk_exe QQMusic.exe", "C:\ProgramData\Microsoft\Windows\Start Menu\Programs\腾讯软件\QQ音乐\QQ音乐.lnk", "yes")
 
 ; change window in application
 GroupAdd "chrome_group", "ahk_exe chrome.exe"
 GroupAdd "edge_group", "ahk_exe msedge.exe"
 GroupAdd "vsc_group", "ahk_exe Code.exe"
-#`:: {
+~!`:: {
     if (WinActive("ahk_exe chrome.exe")) {
         GroupActivate("chrome_group")
     }
@@ -46,79 +46,80 @@ GroupAdd "vsc_group", "ahk_exe Code.exe"
     }
 }
 
-
-
 ; Mac Win Remapping
-#a:: Send "^a"
-#b:: Send "^b"
-#c:: Send "^c"
-#d:: Send "^d"
-; #e:: Send "^e"
-#f:: Send "^f"
-#g:: Send "^g"
-#h:: Send "^h"
-; #i:: Send "^i"
-#j:: Send "^j"
-; #k:: Send "^k"
-$#l:: Send "^l"
-; #m:: Send "^m"
-#n:: Send "^n"
-#o:: Send "^o"
-#p:: Send "^p"
-#q:: Send "!{F4}"
-; #r:: Send "^r"
-#s:: Send "^s"
-#t:: Send "^t"
-#u:: Send "^u"
-#v:: Send "^v"
-#w:: Send "^w"
-#x:: Send "^x"
-; #y:: Send "^y"
-#z:: Send "^z"
+!a:: Send "^a"
+!b:: Send "^b"
+!c:: Send "^c"
+!d:: Send "^d"
+!e:: Send "^e"
+!f:: Send "^f"
+!g:: Send "^g"
+!h:: Send "^h"
+; !i:: Send "^i"
+!j:: Send "^j"
+; !k:: Send "^k"
+!l:: Send "^l"
+; !m:: Send "^m"
+!n:: Send "^n"
+!o:: Send "^o"
+!p:: Send "^p"
+!q:: Send "!{F4}"
+!r:: Send "^r"
+!s:: Send "^s"
+!t:: Send "^t"
+!u:: Send "^u"
+!v:: Send "^v"
+!w:: Send "^w"
+!x:: Send "^x"
+; !y:: Send "^y"
+!z:: Send "^z"
 
-#+a:: Send "^+a"
-#+b:: Send "^+b"
-#+c:: Send "^+c"
-#+d:: Send "^+d"
-#+e:: Send "^+e"
-$#+f:: Send "^+f"
-#+g:: Send "^+g"
-#+h:: Send "^+h"
-#+i:: Send "^+i"
-#+j:: Send "^+j"
-#+k:: Send "^+k"
-#+l:: Send "^+l"
-#+m:: Send "^+m"
-#+n:: Send "^+n"
-#+o:: Send "^+o"
-#+p:: Send "^+p"
-#+q:: Send "^+q"
-#+r:: Send "^+r"
-#+s:: Send "^+s"
-#+t:: Send "^+t"
-#+v:: Send "^+v"
-#+u:: Send "^+u"
-#+w:: Send "^+w"
-#+x:: Send "^+x"
-#+y:: Send "^+y"
-#+z:: Send "^y"
-!#f:: Send "^h"
+!+a:: Send "^+a"
+!+b:: Send "^+b"
+!+c:: Send "^+c"
+!+d:: Send "^+d"
+!+e:: Send "^+e"
+$!+f:: Send "^+f"
+!+g:: Send "^+g"
+!+h:: Send "^+h"
+!+i:: Send "^+i"
+!+j:: Send "^+j"
+!+k:: Send "^+k"
+!+l:: Send "^+l"
+!+m:: Send "^+m"
+!+n:: Send "^+n"
+!+o:: Send "^+o"
+!+p:: Send "^+p"
+!+q:: Send "^+q"
+!+r:: Send "^+r"
+!+s:: Send "^+s"
+!+t:: Send "^+t"
+!+v:: Send "^+v"
+!+u:: Send "^+u"
+!+w:: Send "^+w"
+!+x:: Send "^+x"
+!+y:: Send "^+y"
+!+z:: Send "^y"
+#!f:: Send "^h"
 
-#,:: Send "^,"
-#/:: Send "^/"
-#\:: Send "^\"
-$#Tab:: Send "!{Tab}"
-$!Tab:: Send "#{Tab}"
-$#Space:: Send "!{Space}"
+!,:: Send "^,"
+!/:: Send "^/"
+!\:: Send "^\"
 
 ; VS Code Remapping
+$#+f:: Send "!+f"
 ; Insert line below/above
-#Enter:: Send "^{Enter}"
-#+Enter:: Send "^+{Enter}"
-
+!Enter:: Send "^{Enter}"
+!+Enter:: Send "^+{Enter}"
+; Move line down/up
+#Up:: Send "!{Up}"
+#Down:: Send "!{Down}"
+; Copy line down/up
+#+Up:: Send "!+{Up}"
+#+Down:: Send "!+{Down}"
 ; Go to beginning/end of file
-#Up:: Send "^{Home}"
-#Down:: Send "^{End}"
+!Up:: Send "^{Home}"
+!Down:: Send "^{End}"
 ; Insert cursor above/below
 #!Up:: Send "^!{Up}"
 #!Down:: Send "^!{Down}"
@@ -133,20 +134,14 @@ $^p:: Send "{Up}"
 $^n:: Send "{Down}"
 
 ; Deleting text
-^d:: Send "{Delete}"
-^h:: Send "{BackSpace}"
-!Backspace:: Send "^{Backspace}"
-^k:: {
+$^d:: Send "{Delete}"
+$^h:: Send "{BackSpace}"
+$#Backspace:: Send "^{Backspace}"
+$^k:: {
     Send "+{End}"
     Send "{Delete}"
 }
-#Backspace:: {
+$!Backspace:: {
     Send "+{Home}"
     Send "{Delete}"
 }
-
-; ==============================================
-; 禁用 Win 键自带弹窗（避免干扰）
-; ==============================================
-~LWin::return
-~RWin::return
